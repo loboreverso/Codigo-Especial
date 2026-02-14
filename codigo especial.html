@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💙 Meu Amor 💙</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#0f1a3a,#001f3f,#0a2540);
+  overflow:hidden;
+  font-family:'Segoe UI','Tahoma',sans-serif;
+  color:#e0f7ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:1;
+}
+.container{
+  position:relative;
+  z-index:10;
+  text-align:center;
+  padding:20px;
+  max-width:90%;
+}
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(3.5rem,10vw,7rem);
+  color:#a5f2ff;
+  text-shadow:0 0 25px #40c4ff,0 0 60px #0288d1;
+  margin-bottom:20px;
+  animation:pulseGlow 5s infinite alternate;
+}
+@keyframes pulseGlow{
+  from{transform:scale(1);text-shadow:0 0 15px #40c4ff;}
+  to{transform:scale(1.04);text-shadow:0 0 60px #0288d1;}
+}
+.msg{
+  font-size:clamp(1.5rem,4.5vw,2.2rem);
+  line-height:1.6;
+  margin:20px auto;
+  max-width:720px;
+  white-space:pre-line;
+}
+.gato{
+  width:180px;
+  margin:25px auto;
+  display:block;
+  filter:drop-shadow(0 0 20px #40c4ff);
+  animation:flutuar 4s ease-in-out infinite;
+}
+@keyframes flutuar{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+.nome{
+  font-size:clamp(2.2rem,6vw,3.8rem);
+  color:#81d4fa;
+  margin:20px 0;
+  text-shadow:0 0 20px #4fc3f7;
+}
+.heart-fall{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+}
+.btn{
+  padding:14px 50px;
+  font-size:1.5rem;
+  font-weight:600;
+  color:#001f3f;
+  background:linear-gradient(45deg,#40c4ff,#0288d1,#40c4ff);
+  background-size:200%;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  box-shadow:0 10px 35px rgba(2,136,209,.5);
+  animation:gradientMove 7s infinite;
+}
+.btn:hover{
+  transform:scale(1.1);
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+<div class="heart-fall" id="hearts"></div>
+
+<div class="container">
+<h1>Amo-te mt💙</h1>
+
+<div class="msg" id="mensagem"></div>
+
+<!-- GATINHO -->
+<img class="gato" src="https://rvideos1.memedroid.com/videos/UPLOADED118/633db081d79e7.webp">
+
+<div class="nome" id="nome"></div>
+
+<button class="btn" onclick="resposta()">tu Amas-me?</button>
+</div>
+
+<script>
+const mensagem="Meu amor, todos os dias ao teu lado são um presente. Obrigado por seres o meu abrigo, a minha alegria e a minha paz. Amo-te mais do que as palavras conseguem dizer, hoje e sempre.";
+document.getElementById("mensagem").textContent=mensagem;
+
+// CANVAS CORAÇÃO
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+let w,h,cx,cy;
+function resize(){
+ w=canvas.width=innerWidth;
+ h=canvas.height=innerHeight;
+ cx=w/2; cy=h/2;
+}
+addEventListener("resize",resize);
+resize();
+
+function heart(t){
+ return{x:16*Math.sin(t)**3,y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))};
+}
+
+let time=0;
+function animateHeart(){
+ ctx.clearRect(0,0,w,h);
+ const scale=Math.min(w,h)*0.018;
+ const pulse=1+0.12*Math.sin(time*4);
+ ctx.save();
+ ctx.translate(cx,cy);
+ ctx.scale(scale*pulse,scale*pulse);
+ ctx.fillStyle="rgba(65,200,255,.85)";
+ ctx.shadowBlur=50;
+ ctx.shadowColor="#0288d1";
+ ctx.beginPath();
+ for(let t=0;t<Math.PI*2;t+=0.015){
+  const p=heart(t);
+  ctx.lineTo(p.x,p.y);
+ }
+ ctx.closePath();
+ ctx.fill();
+ ctx.restore();
+ time+=0.016;
+ requestAnimationFrame(animateHeart);
+}
+animateHeart();
+
+// CORAÇÕES A CAIR
+function createHeartFall(){
+ const el=document.createElement("div");
+ el.innerHTML="💙";
+ el.style.position="absolute";
+ el.style.fontSize=Math.random()*40+20+"px";
+ el.style.left=Math.random()*100+"vw";
+ el.style.top="-10vh";
+ el.style.opacity=Math.random()*0.6+0.4;
+ el.style.animation=`fall ${Math.random()*10+10}s linear forwards`;
+ hearts.appendChild(el);
+ setTimeout(()=>el.remove(),20000);
+}
+setInterval(createHeartFall,400);
+
+const style=document.createElement("style");
+style.textContent="@keyframes fall{to{transform:translateY(120vh) rotate(360deg);opacity:0;}}";
+document.head.appendChild(style);
+
+// BOTÃO
+function resposta(){
+ alert("também te Amo muito Amor💙");
+ for(let i=0;i<30;i++){
+  setTimeout(createHeartFall,i*80);
+ }
+}
+</script>
+
+</body>
+</html>
